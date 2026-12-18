@@ -11,6 +11,7 @@
 const CONFIG = {
   chatPower: 2,            // meter points for a chat "P" or "S"
   maxEventPower: 100,      // safety cap for a single gift event
+  animalEvery: 4,          // rooster crow / bear grumble every N points in a row for one side
   roundLockMs: 5000,       // meter is locked this long after a round win
   resetEaseMs: 1500,       // how long the meter takes to glide back to 0
   speech: { pitch: 1.45, rate: 1.05, volume: 1 },
@@ -49,6 +50,8 @@ let resetting = false;
 let started = false;
 let winTimer = null, easeTimer = null;
 const wins = { play: 0, sleep: 0 };
+const totals = { play: 0, sleep: 0, letters: 0 };   // overall points: never reset by a round win
+let streak = { team: null, pts: 0, fired: 0 };
 
 try {
   const saved = JSON.parse(localStorage.getItem('pht-wins') || 'null');
@@ -57,6 +60,20 @@ try {
 function saveWins() { try { localStorage.setItem('pht-wins', JSON.stringify(wins)); } catch (_) {} }
 function drawWins() { $('winPlay').textContent = wins.play; $('winSleep').textContent = wins.sleep; }
 drawWins();
+
+try {
+  const t = JSON.parse(localStorage.getItem('pht-totals') || 'null');
+  if (t) { totals.play = +t.play || 0; totals.sleep = +t.sleep || 0; totals.letters = +t.letters || 0; }
+} catch (_) {}
+function saveTotals() { try { localStorage.setItem('pht-totals', JSON.stringify(totals)); } catch (_) {} }
+function setNum(id, val) {
+  const el = $(id);
+  if (el.textContent === String(val)) return;
+  el.textContent = val;
+  el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
+}
+function drawTotals() { setNum('totPlay', totals.play); setNum('totAll', totals.letters); setNum('totSleep', totals.sleep); }
+drawTotals();
 
 /* ======================================================================
    AUDIO
@@ -197,8 +214,52 @@ function sfxWin(team) {                                      // ~4 second victor
   }
 }
 
+/* animal calls: rooster crow for a PLAY streak, sleepy bear grumble for a SLEEP streak */
+function crowNote(t, f0, f1, dur, vol) {
+  const o = ctx.createOscillator(), g = ctx.createGain(), sum = ctx.createGain();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  const a = ctx.createBiquadFilter(), b = ctx.createBiquadFilter();
+  a.type = 'bandpass'; a.frequency.value = 1100; a.Q.value = 2.5;
+  b.type = 'bandpass'; b.frequency.value = 2400; b.Q.value = 3;
+  sum.gain.value = 2.4;
+  env(g, t, 0.02, vol, dur);
+  o.connect(a); o.connect(b); a.connect(sum); b.connect(sum); sum.connect(g); g.connect(master);
+  o.start(t); o.stop(t + dur + 0.1);
+}
+function sfxRooster() {                                     // cock-a-doodle-doo!
+  if (!ctx) return;
+  const t = now();
+  crowNote(t, 520, 700, 0.16, 0.5);
+  crowNote(t + 0.2, 760, 880, 0.12, 0.45);
+  crowNote(t + 0.34, 880, 1000, 0.14, 0.45);
+  crowNote(t + 0.5, 980, 1180, 0.14, 0.45);
+  crowNote(t + 0.68, 1250, 760, 0.62, 0.55);
+}
+function sfxBear() {                                        // sleepy teddy grumble + soft snore breath
+  if (!ctx) return;
+  const t = now();
+  const o = ctx.createOscillator(), g = ctx.createGain(), lp = ctx.createBiquadFilter(), am = ctx.createGain();
+  o.type = 'sawtooth';
+  o.frequency.setValueAtTime(150, t);
+  o.frequency.exponentialRampToValueAtTime(95, t + 0.5);
+  o.frequency.exponentialRampToValueAtTime(120, t + 0.8);
+  lp.type = 'lowpass'; lp.Q.value = 4;
+  lp.frequency.setValueAtTime(700, t);
+  lp.frequency.exponentialRampToValueAtTime(350, t + 0.9);
+  am.gain.value = 0.6;
+  const lfo = ctx.createOscillator(), lg = ctx.createGain();
+  lfo.frequency.value = 26; lg.gain.value = 0.4; lfo.connect(lg); lg.connect(am.gain);
+  env(g, t, 0.08, 0.55, 0.85);
+  o.connect(lp); lp.connect(am); am.connect(g); g.connect(master);
+  o.start(t); lfo.start(t); o.stop(t + 1.1); lfo.stop(t + 1.1);
+  noiseBurst(t + 0.9, 0.55, 500, 0.8, 0.09, 'bandpass', 250);
+  yawn(t + 1.0, 0.07);
+}
+
 /* ---- optional local kid-voice MP3s: ./audio/A.mp3 … Z.mp3, play.mp3, sleep.mp3 ---- */
-const LOCAL_KEYS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'play', 'sleep', 'super-play', 'super-sleep', 'win-play', 'win-sleep'];
+const LOCAL_KEYS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'play', 'sleep', 'super-play', 'super-sleep', 'win-play', 'win-sleep', 'rooster', 'bear'];
 function decode(ab) {
   return new Promise((res, rej) => { try { ctx.decodeAudioData(ab, res, rej); } catch (e) { rej(e); } });
 }
@@ -358,16 +419,32 @@ function react(team, big) {
 /* ======================================================================
    MOOD / ROUNDS
    ====================================================================== */
+function animalCall(team) {
+  const key = team === 'play' ? 'rooster' : 'bear';
+  if (ctx && localBuf[key]) playBuffer(localBuf[key]);
+  else if (team === 'play') sfxRooster(); else sfxBear();
+  react(team, true);
+}
+/* every N points in a row for the same side -> that side's animal calls */
+function trackStreak(team, power) {
+  if (streak.team !== team) streak = { team, pts: 0, fired: 0 };
+  streak.pts += power;
+  const due = Math.floor(streak.pts / CONFIG.animalEvery);
+  if (due > streak.fired) { streak.fired = due; animalCall(team); }
+}
+
 function add(team, power) {
+  totals[team] += power; saveTotals(); drawTotals();       // overall points count even during a round lock
   if (locked) return;
   mood = clamp(mood + (team === 'play' ? power : -power), -100, 100);
   popDelta(team, power);
   if (mood >= 100) win('play');
   else if (mood <= -100) win('sleep');
+  else trackStreak(team, power);
 }
 
 function win(team) {
-  locked = true;
+  locked = true; streak = { team: null, pts: 0, fired: 0 };
   wins[team]++; saveWins(); drawWins();
   const banner = $('banner'), inner = $('bannerIn');
   banner.className = 'banner ' + team;
@@ -392,6 +469,8 @@ function resetAll() {
   $('banner').hidden = true;
   locked = false; resetting = true; mood = 0;
   wins.play = 0; wins.sleep = 0; saveWins(); drawWins();
+  totals.play = 0; totals.sleep = 0; totals.letters = 0; saveTotals(); drawTotals();
+  streak = { team: null, pts: 0, fired: 0 };
   easeTimer = setTimeout(() => { resetting = false; }, CONFIG.resetEaseMs);
   if (ctx) marimba(note('G5'), now(), 0.2, 0.3);
 }
@@ -402,6 +481,7 @@ function resetAll() {
 function pressLetter(ch) {
   ch = String(ch || '').toUpperCase();
   if (!/^[A-Z]$/.test(ch)) return;
+  totals.letters++; saveTotals(); drawTotals();            // every letter input counts
   letterPop(ch);
   if (ch === 'P') {
     sfxPlay(CONFIG.chatPower); say(['play', 'P'], LETTER_SPEECH.P);
@@ -541,6 +621,8 @@ panel.addEventListener('click', (e) => {
     case 'letter': pressLetter(b.dataset.v); break;
     case 'gift':   gift(b.dataset.team, +b.dataset.power); break;
     case 'reset':  resetAll(); break;
+    case 'rooster': animalCall('play'); break;
+    case 'bear':    animalCall('sleep'); break;
     case 'close':  togglePanel(false); break;
     case 'connect': {
       if (bridge.want) disconnectTikTokBridge();

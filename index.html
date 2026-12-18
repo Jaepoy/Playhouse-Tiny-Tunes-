@@ -186,6 +186,11 @@
     <div class="wins" aria-live="polite">
       <span>Play: <b id="winPlay">0</b></span><span class="sep">|</span><span>Sleep: <b id="winSleep">0</b></span>
     </div>
+    <div class="totals" aria-label="Overall points">
+      <span class="t t-play"><i>☀</i><b id="totPlay">0</b></span>
+      <span class="t t-all"><i>A–Z</i><b id="totAll">0</b></span>
+      <span class="t t-sleep"><i>☾</i><b id="totSleep">0</b></span>
+    </div>
     <div class="meter">
       <div class="m-icon">
         <svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#ffb703" stroke-width="4" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g><circle cx="24" cy="24" r="10" fill="#ffd23f" stroke="#ff9f1c" stroke-width="3"/></svg>
@@ -202,12 +207,6 @@
       </div>
     </div>
     <div class="m-scale"><span>+100</span><b id="moodNum">0</b><span>−100</span></div>
-  </div>
-
-  <!-- ===================== LEGEND ===================== -->
-  <div class="legend" aria-label="How to play">
-    <div class="lg"><i>☀</i><b>Play:</b> P / Rose (+5) / Super (+25)</div>
-    <div class="lg"><i>☾</i><b>Sleep:</b> S / Ice Cream (+5) / Super (+25)</div>
   </div>
 
   <!-- ===================== TEST CONTROLS ===================== -->
@@ -227,6 +226,8 @@
       <button data-act="gift" data-team="sleep" data-power="25" class="b-sleep">+25 Sleep</button>
       <button data-act="reset" class="b-reset">Reset</button>
       <button data-act="close">Hide ▾</button>
+      <button data-act="rooster">🐔 Call</button>
+      <button data-act="bear">🧸 Call</button>
     </div>
     <div class="tp-letters" id="letterBar"></div>
     <div class="tp-status" id="bridgeStatus">Bridge: offline</div>

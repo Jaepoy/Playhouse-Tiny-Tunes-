@@ -48,7 +48,8 @@ Tap the small **⚙️** in the lower-right corner. The test panel gives you:
 | `P` / `S` | Same as a viewer typing P or S in chat (+2 by default) |
 | `+5 Play` / `+5 Sleep` | Same as a Rose / Ice Cream gift |
 | `+25 Play` / `+25 Sleep` | Same as a Super gift (bigger sound, flash, jump) |
-| `Reset` | Meter back to 0 **and** round-win counter back to 0 |
+| `Reset` | Clears everything: meter, round wins and overall points |
+| `🐔 Call` / `🧸 Call` | Plays the rooster crow / sleepy bear grumble so you can hear them |
 | `A`–`Z` | Speaks the letter in the kids voice with a xylophone note; floating letter pops up |
 | URL box + **Connect** | Connect to your WebSocket bridge (the URL is remembered) |
 
@@ -59,7 +60,21 @@ matches where its character stands. At either end the round is won: a 4-second j
 appears, the meter locks for 5 seconds, the round counter goes up, and the meter glides back to 0.
 
 **TikTok safe zones:** the top 12% and bottom 20% hold no game UI. The Mood Meter starts just below the top
-zone, and the legend and gear sit just above the bottom zone.
+zone, and only the small ⚙️ sits just above the bottom zone.
+
+### Overall points (so nobody has to wait for a round to end)
+
+Under the round-wins pill is a second pill with three running totals that **never reset between rounds**:
+
+- **☀** total Play points (P presses and Play gifts)
+- **A–Z** total letters typed by viewers — **every** letter input adds 1
+- **☾** total Sleep points (S presses and Sleep gifts)
+
+The numbers pop each time they change and are saved on the phone, so they survive closing the app. Only the **Reset** test button clears them.
+
+### Animal calls
+
+Every **4 points in a row** for the same side (`animalEvery` in `CONFIG`) the rooster crows (PLAY streak) or the sleepy bear grumbles (SLEEP streak), and that character hops. A point for the other side restarts the count. The sounds are built in; drop `rooster.mp3` / `bear.mp3` into `audio/` to use your own.
 
 ## 4. Your own characters (optional)
 
@@ -81,7 +96,7 @@ marimba chime. For a guaranteed child-friendly voice, record your own and drop M
 - `A.mp3` … `Z.mp3` — played when that letter is pressed
 - `play.mp3` — played for **P** (and Super Play gifts)
 - `sleep.mp3` — played for **S** (and Super Sleep gifts)
-- extras, all optional: `super-play.mp3`, `super-sleep.mp3`, `win-play.mp3`, `win-sleep.mp3`
+- extras, all optional: `super-play.mp3`, `super-sleep.mp3`, `win-play.mp3`, `win-sleep.mp3`, `rooster.mp3` (crow), `bear.mp3` (grumble)
 
 Any file that exists is used; any that doesn't falls back to the built-in voice automatically. You can add just a
 few. (`P.mp3` / `S.mp3` also work if `play.mp3` / `sleep.mp3` are missing.) Your browser console may show harmless

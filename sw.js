@@ -1,7 +1,7 @@
 /* Service worker — Playhouse Tiny Tunes
    Network-first (so new uploads, new MP3s and new artwork show up right away),
    with a cache fallback so the game still opens when offline. */
-const CACHE = 'playhouse-tiny-tunes-v1';
+const CACHE = 'playhouse-tiny-tunes-v2';
 const CORE = [
   './',
   './index.html',
