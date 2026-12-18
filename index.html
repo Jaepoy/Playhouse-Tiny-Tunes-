@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nap Time vs. Playtime – Playhouse Tiny Tunes</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffd66b">
+<meta name="description" content="Nap Time vs. Playtime – an interactive tug-of-war for TikTok LIVE by Playhouse Tiny Tunes.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tiny Tunes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="stage" id="stage" data-lvl="0">
+
+  <!-- ===================== ROOM ===================== -->
+  <svg class="layer room" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff2de"/><stop offset="1" stop-color="#ffdcc4"/>
+      </linearGradient>
+      <linearGradient id="gFloor" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f1c48f"/><stop offset="1" stop-color="#dba46d"/>
+      </linearGradient>
+      <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a9e0ff"/><stop offset="1" stop-color="#e6f7ff"/>
+      </linearGradient>
+      <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#1c2a6e"/><stop offset="1" stop-color="#5a58a8"/>
+      </linearGradient>
+      <pattern id="pDots" width="9" height="9" patternUnits="userSpaceOnUse">
+        <circle cx="2.5" cy="2.5" r=".8" fill="#ffbf9c" opacity=".55"/>
+        <circle cx="7" cy="7" r=".55" fill="#ffd9a3" opacity=".8"/>
+      </pattern>
+      <clipPath id="cWin"><path d="M33 66V52a12 12 0 0 1 24 0v14z"/></clipPath>
+    </defs>
+
+    <rect width="90" height="160" fill="url(#gWall)"/>
+    <rect width="90" height="112" fill="url(#pDots)"/>
+    <!-- wainscot -->
+    <rect y="92" width="90" height="20" fill="#ffe6d0"/>
+    <rect y="91" width="90" height="1.6" fill="#f4c49b"/>
+    <g stroke="#f6d3b6" stroke-width=".4"><path d="M10 93v19M25 93v19M40 93v19M55 93v19M70 93v19M85 93v19"/></g>
+    <!-- floor -->
+    <rect y="112" width="90" height="48" fill="url(#gFloor)"/>
+    <rect y="111.2" width="90" height="1.6" fill="#b97d4a" opacity=".55"/>
+    <g stroke="#c58c58" stroke-width=".35" opacity=".55">
+      <path d="M0 122H90M0 133H90M0 145H90M0 157H90"/>
+      <path d="M20 112v10M60 112v10M40 122v11M75 122v11M12 133v12M52 133v12M82 133v12M30 145v12M68 145v12"/>
+    </g>
+    <!-- rug -->
+    <ellipse cx="45" cy="127" rx="40" ry="10.5" fill="#ff9aa2" opacity=".9"/>
+    <ellipse cx="45" cy="127" rx="33" ry="8.4" fill="#ffd166"/>
+    <ellipse cx="45" cy="127" rx="26" ry="6.4" fill="#8fd6c2"/>
+    <ellipse cx="45" cy="127" rx="19" ry="4.5" fill="#fff3d6"/>
+
+    <!-- bunting -->
+    <path d="M0 42Q22 49 45 42T90 42" stroke="#d9a47c" stroke-width=".5" fill="none"/>
+    <g>
+      <path d="M6 44.3l4-0 -2 6z" fill="#ff6b6b"/><path d="M16 46l4 -.3 -2 6z" fill="#ffd166"/>
+      <path d="M26 47l4 -.6 -2 6z" fill="#4d96ff"/><path d="M37 46.6l4 -.3 -2 6z" fill="#2ec4b6"/>
+      <path d="M49 46.2l4 .2 -2 6z" fill="#ff9f1c"/><path d="M60 46.2l4 .6 -2 6z" fill="#c77dff"/>
+      <path d="M70 45.2l4 .6 -2 6z" fill="#ff6b6b"/><path d="M80 44l4 .6 -2 6z" fill="#4d96ff"/>
+    </g>
+
+    <!-- window with day / night sky -->
+    <path d="M33 66V52a12 12 0 0 1 24 0v14z" fill="url(#gSky)"/>
+    <g clip-path="url(#cWin)">
+      <rect x="30" y="38" width="30" height="30" fill="url(#gDusk)" style="opacity:var(--sleep)"/>
+      <g style="opacity:var(--play)">
+        <circle cx="45" cy="55" r="6" fill="#ffd23f"/>
+        <g stroke="#ffd23f" stroke-width="1.2" stroke-linecap="round"><path d="M45 45v-2.5M45 65v2.5M35 55h-2.5M55 55h2.5M38 48l-1.8-1.8M52 62l1.8 1.8M38 62l-1.8 1.8M52 48l1.8-1.8"/></g>
+      </g>
+      <g style="opacity:var(--sleep)">
+        <path d="M49 47a6.5 6.5 0 1 0 3 10.5A5.4 5.4 0 0 1 49 47z" fill="#fff3b0"/>
+        <circle cx="38" cy="49" r=".7" fill="#fff"/><circle cx="52" cy="62" r=".6" fill="#fff"/><circle cx="40" cy="60" r=".5" fill="#fff"/>
+      </g>
+      <path d="M33 66c4-4 9-4 12 0s9 3 12-1v3H33z" fill="#b5e7a0" opacity=".9"/>
+    </g>
+    <path d="M33 66V52a12 12 0 0 1 24 0v14z" fill="none" stroke="#f2b98a" stroke-width="1.6"/>
+    <path d="M45 40v26M33 56h24" stroke="#f2b98a" stroke-width="1"/>
+    <rect x="31" y="65.5" width="28" height="2.4" rx="1" fill="#f2b98a"/>
+    <!-- curtains -->
+    <path d="M26 38q6 14 4 30h5q1-16-5-30z" fill="#ffb3c1"/>
+    <path d="M64 38q-6 14-4 30h-5q-1-16 5-30z" fill="#ffb3c1"/>
+  </svg>
+
+  <div class="layer rays" aria-hidden="true"></div>
+  <div class="layer warm" aria-hidden="true"></div>
+  <div class="layer twilight" aria-hidden="true"></div>
+  <div class="layer stars" id="stars" aria-hidden="true"></div>
+
+  <!-- ===================== CHARACTERS ===================== -->
+  <div class="char rooster" id="rooster">
+    <div class="shadow"></div>
+    <div class="bounce"><div class="scale"><div class="art" id="roosterArt">
+      <svg class="art-svg" viewBox="0 0 200 240" aria-hidden="true">
+        <g>
+          <ellipse cx="38" cy="132" rx="13" ry="42" fill="#2fb5a5" transform="rotate(-38 38 132)"/>
+          <ellipse cx="46" cy="118" rx="13" ry="42" fill="#e8504a" transform="rotate(-18 46 118)"/>
+          <ellipse cx="30" cy="150" rx="12" ry="38" fill="#4d96ff" transform="rotate(-58 30 150)"/>
+        </g>
+        <path d="M82 206v20M118 206v20" stroke="#ff8f1f" stroke-width="7" stroke-linecap="round"/>
+        <path d="M66 232q16-12 32 0M102 232q16-12 32 0" stroke="#ff8f1f" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <ellipse cx="100" cy="160" rx="60" ry="56" fill="#ffb52e"/>
+        <ellipse cx="100" cy="172" rx="38" ry="38" fill="#fff0c9"/>
+        <g class="wing wing-l"><ellipse cx="44" cy="158" rx="15" ry="30" fill="#f59a1c" transform="rotate(14 44 158)"/></g>
+        <g class="wing wing-r"><ellipse cx="156" cy="158" rx="15" ry="30" fill="#f59a1c" transform="rotate(-14 156 158)"/></g>
+        <g fill="#ee4b43"><circle cx="80" cy="38" r="13"/><circle cx="100" cy="30" r="15"/><circle cx="120" cy="38" r="13"/></g>
+        <circle cx="100" cy="86" r="48" fill="#ffc83d"/>
+        <circle cx="68" cy="102" r="9" fill="#ff8f8f" opacity=".55"/><circle cx="132" cy="102" r="9" fill="#ff8f8f" opacity=".55"/>
+        <circle cx="82" cy="80" r="13" fill="#fff"/><circle cx="118" cy="80" r="13" fill="#fff"/>
+        <circle cx="84" cy="82" r="7" fill="#2b2b3a"/><circle cx="116" cy="82" r="7" fill="#2b2b3a"/>
+        <circle cx="86.5" cy="79" r="2.6" fill="#fff"/><circle cx="118.5" cy="79" r="2.6" fill="#fff"/>
+        <ellipse class="lid r-lid" cx="82" cy="80" rx="14.5" ry="14" fill="#ffc83d"/>
+        <ellipse class="lid r-lid" cx="118" cy="80" rx="14.5" ry="14" fill="#ffc83d"/>
+        <ellipse cx="100" cy="122" rx="5" ry="8" fill="#ee4b43"/>
+        <ellipse class="mouth-in" cx="100" cy="106" rx="8" ry="5" fill="#7a2a1a"/>
+        <path class="beak-low" d="M90 104q10 16 20 0q-10 4-20 0z" fill="#f0701a"/>
+        <path d="M86 98q14-10 28 0q-14 14-28 0z" fill="#ff8a1f"/>
+      </svg>
+    </div></div></div>
+  </div>
+
+  <div class="char bear" id="bear">
+    <div class="shadow"></div>
+    <div class="bounce"><div class="scale">
+      <div class="art" id="bearArt">
+        <svg class="art-svg" viewBox="0 0 200 240" aria-hidden="true">
+          <circle cx="52" cy="50" r="24" fill="#b97d4a"/><circle cx="52" cy="50" r="13" fill="#f0a99a"/>
+          <circle cx="148" cy="50" r="24" fill="#b97d4a"/><circle cx="148" cy="50" r="13" fill="#f0a99a"/>
+          <ellipse cx="100" cy="176" rx="56" ry="58" fill="#c58a54"/>
+          <ellipse cx="100" cy="188" rx="36" ry="38" fill="#f0d3a8"/>
+          <ellipse cx="48" cy="178" rx="16" ry="30" fill="#b97d4a" transform="rotate(14 48 178)"/>
+          <ellipse cx="152" cy="178" rx="16" ry="30" fill="#b97d4a" transform="rotate(-14 152 178)"/>
+          <ellipse cx="70" cy="228" rx="22" ry="14" fill="#b97d4a"/><ellipse cx="130" cy="228" rx="22" ry="14" fill="#b97d4a"/>
+          <ellipse cx="70" cy="230" rx="11" ry="7" fill="#f0a99a"/><ellipse cx="130" cy="230" rx="11" ry="7" fill="#f0a99a"/>
+          <circle cx="100" cy="92" r="54" fill="#cf9560"/>
+          <circle cx="62" cy="108" r="9" fill="#ff9e9e" opacity=".5"/><circle cx="138" cy="108" r="9" fill="#ff9e9e" opacity=".5"/>
+          <ellipse cx="100" cy="112" rx="26" ry="20" fill="#f0d3a8"/>
+          <ellipse cx="100" cy="102" rx="10" ry="7" fill="#4a2f25"/>
+          <ellipse cx="97" cy="100" rx="3" ry="1.8" fill="#fff" opacity=".6"/>
+          <g class="mouth-smile" fill="none" stroke="#4a2f25" stroke-width="2.5" stroke-linecap="round">
+            <path d="M100 109v6"/><path d="M100 115q-8 8-15 2"/><path d="M100 115q8 8 15 2"/>
+          </g>
+          <ellipse class="mouth-yawn" cx="100" cy="120" rx="7" ry="8" fill="#5a2c2c"/>
+          <circle cx="78" cy="88" r="6.5" fill="#3a2620"/><circle cx="122" cy="88" r="6.5" fill="#3a2620"/>
+          <circle cx="80" cy="86" r="2" fill="#fff"/><circle cx="124" cy="86" r="2" fill="#fff"/>
+          <ellipse class="lid b-lid" cx="78" cy="88" rx="10.5" ry="10" fill="#cf9560"/>
+          <ellipse class="lid b-lid" cx="122" cy="88" rx="10.5" ry="10" fill="#cf9560"/>
+          <g class="closed" fill="none" stroke="#3a2620" stroke-width="2.8" stroke-linecap="round">
+            <path d="M68 90q10 8 20 0"/><path d="M112 90q10 8 20 0"/>
+          </g>
+          <g class="cap">
+            <path d="M54 68C58 22 108 6 138 28c12 9 20 24 22 42-38-12-68-12-106-2z" fill="#6c7be0"/>
+            <path d="M50 70q52-16 110 0 0 9-8 10-48-13-94-1-8-2-8-9z" fill="#fff"/>
+            <circle cx="148" cy="30" r="10" fill="#fff"/>
+            <path d="M92 36l2.4 5 5.4.7-4 3.7 1 5.3-4.8-2.7-4.8 2.7 1-5.3-4-3.7 5.4-.7z" fill="#ffe27a"/>
+          </g>
+        </svg>
+      </div>
+      <svg class="blanket" viewBox="0 0 200 110" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-6 30Q22 10 50 28T104 26T152 28T206 22V112H-6z" fill="#6073d9"/>
+        <path d="M-6 30Q22 10 50 28T104 26T152 28T206 22" fill="none" stroke="#a9b8ff" stroke-width="6" stroke-linecap="round"/>
+        <path d="M-6 58Q22 46 50 58T104 56T152 58T206 54" fill="none" stroke="#8394ef" stroke-width="3" stroke-dasharray="7 6"/>
+        <g fill="#ffe27a">
+          <path transform="translate(40 80)" d="M0-6L1.8-1.8 6 0 1.8 1.8 0 6-1.8 1.8-6 0-1.8-1.8Z"/>
+          <path transform="translate(100 90)" d="M0-5L1.5-1.5 5 0 1.5 1.5 0 5-1.5 1.5-5 0-1.5-1.5Z"/>
+          <path transform="translate(158 76)" d="M0-6L1.8-1.8 6 0 1.8 1.8 0 6-1.8 1.8-6 0-1.8-1.8Z"/>
+        </g>
+      </svg>
+    </div></div>
+  </div>
+
+  <div class="layer particles" id="particles" aria-hidden="true"></div>
+  <div class="flash" id="flash"></div>
+
+  <!-- ===================== HUD (below the top 12% safe zone) ===================== -->
+  <div class="hud">
+    <div class="wins" aria-live="polite">
+      <span>Play: <b id="winPlay">0</b></span><span class="sep">|</span><span>Sleep: <b id="winSleep">0</b></span>
+    </div>
+    <div class="meter">
+      <div class="m-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#ffb703" stroke-width="4" stroke-linecap="round"><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M10 38l4-4M34 14l4-4"/></g><circle cx="24" cy="24" r="10" fill="#ffd23f" stroke="#ff9f1c" stroke-width="3"/></svg>
+        <span>PLAY</span>
+      </div>
+      <div class="m-track" id="track">
+        <div class="m-fill" id="fill"></div>
+        <div class="m-center"></div>
+        <div class="m-knob" id="knob"><span id="knobIcon">😊</span></div>
+      </div>
+      <div class="m-icon">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M33 6a19 19 0 1 0 9 30A16 16 0 0 1 33 6z" fill="#fff3b0" stroke="#c9b458" stroke-width="2.5" stroke-linejoin="round"/><circle cx="16" cy="20" r="2" fill="#e6d680"/><circle cx="21" cy="31" r="2.6" fill="#e6d680"/></svg>
+        <span>SLEEP</span>
+      </div>
+    </div>
+    <div class="m-scale"><span>+100</span><b id="moodNum">0</b><span>−100</span></div>
+  </div>
+
+  <!-- ===================== LEGEND ===================== -->
+  <div class="legend" aria-label="How to play">
+    <div class="lg"><i>☀</i><b>Play:</b> P / Rose (+5) / Super (+25)</div>
+    <div class="lg"><i>☾</i><b>Sleep:</b> S / Ice Cream (+5) / Super (+25)</div>
+  </div>
+
+  <!-- ===================== TEST CONTROLS ===================== -->
+  <button class="gear" id="gearBtn" aria-label="Toggle test controls" aria-expanded="false">⚙️</button>
+
+  <div class="testpanel" id="testPanel" hidden>
+    <div class="tp-bridge">
+      <input id="bridgeUrl" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="wss://your-bridge (optional)">
+      <button data-act="connect" id="bridgeBtn">Connect</button>
+    </div>
+    <div class="tp-main">
+      <button data-act="letter" data-v="P" class="b-play">P</button>
+      <button data-act="letter" data-v="S" class="b-sleep">S</button>
+      <button data-act="gift" data-team="play" data-power="5" class="b-play">+5 Play</button>
+      <button data-act="gift" data-team="sleep" data-power="5" class="b-sleep">+5 Sleep</button>
+      <button data-act="gift" data-team="play" data-power="25" class="b-play">+25 Play</button>
+      <button data-act="gift" data-team="sleep" data-power="25" class="b-sleep">+25 Sleep</button>
+      <button data-act="reset" class="b-reset">Reset</button>
+      <button data-act="close">Hide ▾</button>
+    </div>
+    <div class="tp-letters" id="letterBar"></div>
+    <div class="tp-status" id="bridgeStatus">Bridge: offline</div>
+  </div>
+
+  <!-- ===================== ROUND BANNER ===================== -->
+  <div class="banner" id="banner" hidden>
+    <div class="banner-in" id="bannerIn">
+      <div class="b-sub" id="bSub"></div>
+      <div class="b-main" id="bMain"></div>
+    </div>
+  </div>
+
+  <!-- ===================== START / AUDIO UNLOCK ===================== -->
+  <div class="splash" id="splash">
+    <div class="splash-card">
+      <div class="sp-emoji">🐔 ⚔️ 🧸</div>
+      <h1>Nap Time<br>vs. Playtime</h1>
+      <p class="sp-sub">Playhouse Tiny Tunes</p>
+      <button id="startBtn">Tap to Start &amp; Enable Sound</button>
+      <p class="sp-hint">🔊 Turn your volume up &amp; silent switch off.<br>Tip: Share → “Add to Home Screen” for full screen.</p>
+    </div>
+  </div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
