@@ -50,7 +50,7 @@ let resetting = false;
 let started = false;
 let winTimer = null, easeTimer = null;
 const wins = { play: 0, sleep: 0 };
-const totals = { play: 0, sleep: 0, letters: 0 };   // overall points: never reset by a round win
+const totals = { play: 0, sleep: 0 };   // accumulated P and S key presses: never reset by a round win
 let streak = { team: null, pts: 0, fired: 0 };
 
 try {
@@ -62,17 +62,17 @@ function drawWins() { $('winPlay').textContent = wins.play; $('winSleep').textCo
 drawWins();
 
 try {
-  const t = JSON.parse(localStorage.getItem('pht-totals') || 'null');
-  if (t) { totals.play = +t.play || 0; totals.sleep = +t.sleep || 0; totals.letters = +t.letters || 0; }
+  const t = JSON.parse(localStorage.getItem('pht-presses') || 'null');
+  if (t) { totals.play = +t.play || 0; totals.sleep = +t.sleep || 0; }
 } catch (_) {}
-function saveTotals() { try { localStorage.setItem('pht-totals', JSON.stringify(totals)); } catch (_) {} }
+function saveTotals() { try { localStorage.setItem('pht-presses', JSON.stringify(totals)); } catch (_) {} }
 function setNum(id, val) {
   const el = $(id);
   if (el.textContent === String(val)) return;
   el.textContent = val;
   el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump');
 }
-function drawTotals() { setNum('totPlay', totals.play); setNum('totAll', totals.letters); setNum('totSleep', totals.sleep); }
+function drawTotals() { setNum('totPlay', totals.play); setNum('totSleep', totals.sleep); }
 drawTotals();
 
 /* ======================================================================
@@ -434,7 +434,6 @@ function trackStreak(team, power) {
 }
 
 function add(team, power) {
-  totals[team] += power; saveTotals(); drawTotals();       // overall points count even during a round lock
   if (locked) return;
   mood = clamp(mood + (team === 'play' ? power : -power), -100, 100);
   popDelta(team, power);
@@ -469,7 +468,7 @@ function resetAll() {
   $('banner').hidden = true;
   locked = false; resetting = true; mood = 0;
   wins.play = 0; wins.sleep = 0; saveWins(); drawWins();
-  totals.play = 0; totals.sleep = 0; totals.letters = 0; saveTotals(); drawTotals();
+  totals.play = 0; totals.sleep = 0; saveTotals(); drawTotals();
   streak = { team: null, pts: 0, fired: 0 };
   easeTimer = setTimeout(() => { resetting = false; }, CONFIG.resetEaseMs);
   if (ctx) marimba(note('G5'), now(), 0.2, 0.3);
@@ -481,12 +480,13 @@ function resetAll() {
 function pressLetter(ch) {
   ch = String(ch || '').toUpperCase();
   if (!/^[A-Z]$/.test(ch)) return;
-  totals.letters++; saveTotals(); drawTotals();            // every letter input counts
   letterPop(ch);
   if (ch === 'P') {
+    totals.play++; saveTotals(); drawTotals();               // count every P press, even during a round lock
     sfxPlay(CONFIG.chatPower); say(['play', 'P'], LETTER_SPEECH.P);
     react('play'); add('play', CONFIG.chatPower);
   } else if (ch === 'S') {
+    totals.sleep++; saveTotals(); drawTotals();              // count every S press, even during a round lock
     sfxSleep(CONFIG.chatPower); say(['sleep', 'S'], LETTER_SPEECH.S);
     react('sleep'); add('sleep', CONFIG.chatPower);
   } else {

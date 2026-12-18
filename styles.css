@@ -387,6 +387,5 @@ body {
 .totals b { display: inline-block; min-width: 4cqw; text-align: center; }
 .t-play b  { color: #e8590c; }
 .t-sleep b { color: #4c5fd5; }
-.t-all b   { color: #4a3b52; }
 .totals b.bump { animation: bump .32s ease-out; }
 @keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.4); } 100% { transform: scale(1); } }

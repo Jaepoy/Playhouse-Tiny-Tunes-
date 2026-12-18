@@ -48,7 +48,7 @@ Tap the small **⚙️** in the lower-right corner. The test panel gives you:
 | `P` / `S` | Same as a viewer typing P or S in chat (+2 by default) |
 | `+5 Play` / `+5 Sleep` | Same as a Rose / Ice Cream gift |
 | `+25 Play` / `+25 Sleep` | Same as a Super gift (bigger sound, flash, jump) |
-| `Reset` | Clears everything: meter, round wins and overall points |
+| `Reset` | Clears everything: meter, round wins and the P / S press counters |
 | `🐔 Call` / `🧸 Call` | Plays the rooster crow / sleepy bear grumble so you can hear them |
 | `A`–`Z` | Speaks the letter in the kids voice with a xylophone note; floating letter pops up |
 | URL box + **Connect** | Connect to your WebSocket bridge (the URL is remembered) |
@@ -62,15 +62,14 @@ appears, the meter locks for 5 seconds, the round counter goes up, and the meter
 **TikTok safe zones:** the top 12% and bottom 20% hold no game UI. The Mood Meter starts just below the top
 zone, and only the small ⚙️ sits just above the bottom zone.
 
-### Overall points (so nobody has to wait for a round to end)
+### Press counters (so nobody has to wait for a round to end)
 
-Under the round-wins pill is a second pill with three running totals that **never reset between rounds**:
+Under the round-wins pill is a second pill that counts **how many times P and S have been pressed**. It is separate from the tug-of-war meter and **never resets between rounds**:
 
-- **☀** total Play points (P presses and Play gifts)
-- **A–Z** total letters typed by viewers — **every** letter input adds 1
-- **☾** total Sleep points (S presses and Sleep gifts)
+- **☀** total number of **P** presses (chat "P", the `P` test button, or the P key)
+- **☾** total number of **S** presses
 
-The numbers pop each time they change and are saved on the phone, so they survive closing the app. Only the **Reset** test button clears them.
+Each press adds exactly 1, whatever the meter is doing, including while the meter is locked after a round win. Gifts move the meter but do not add to these counters. The numbers pop each time they change and are saved on the phone, so they survive closing the app. Only the **Reset** test button clears them.
 
 ### Animal calls
 
